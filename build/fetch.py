@@ -48,14 +48,14 @@ for i, forum in enumerate(forums):
 		previous = state.get(url)
 
 		if previous is None:
-			message = f'New topic on the forum: "{current["title"]}" ∙ Posted by {current["author"]} on {current["topic_date"]} ∙ {url}'
+			message = f'{current["author"]} posted a new topic: "{current["title"]}" ∙ {url}'
 			QUEUE_FILE.write_text(message)
 		elif (
 			previous["latest_reply_date"] != latest_reply_date
 			or previous["latest_reply_author"] != latest_reply_author
 			or previous["replies"] != replies
 		):
-			message = f'New reply on the topic: "{current["title"]} by {current["author"]}" ∙ {current["replies"]}, {current["views"]} ∙ Reply by {current["latest_reply_author"]} on {current["latest_reply_date"]} ∙ {url}'
+			message = f'{current["latest_reply_author"]} replied to: "{current["title"]}" ({current["replies"]}) ∙ {url}'
 			QUEUE_FILE.write_text(message)
 
 		state[url] = current
